@@ -4,9 +4,8 @@ name: Relógio da postagem
 
 on:
   workflow_dispatch:        # ligar na mão (e o próprio relógio se religa a cada ~5h30)
-  # DESLIGADO: tirar o # das duas linhas do schedule só depois do ok do usuário.
-  # schedule:
-  #   - cron: "23 * * * *"
+  schedule:               # LIGADO em 29/12/2026 com ok do usuário (religa o relógio se ele parar)
+    - cron: "23 * * * *"
 
 concurrency:
   group: relogio            # só 1 relógio por vez; os disparos extras esperam na fila
@@ -25,7 +24,7 @@ jobs:
       IG_NUVEM: "1"
       IG_MODO: sem-pagina
       HORARIOS: "08:00,11:30,14:00,18:00,21:00"   # 5 Reels por dia (pedido do usuário em 29/12/2026)
-      COMECA_EM: "2026-12-30T11:30"   # ajustar ao ligar
+      COMECA_EM: "2026-12-30T08:00"   # primeiro Reel do lote02
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       GH_TOKEN: ${{ github.token }}
